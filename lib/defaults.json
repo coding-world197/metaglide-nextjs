@@ -1,0 +1,92 @@
+{
+ "hero": {
+  "prefix": "Effortless growth with",
+  "words": [
+   "Meta ads",
+   "web development",
+   "graphic design"
+  ],
+  "text": "MetaGlide Marketing helps your business get more customers online, with ads that convert, websites that load fast and designs that look professional."
+ },
+ "services": [
+  {
+   "title": "Meta Ads",
+   "text": "Facebook and Instagram campaigns built to bring leads and sales, not just clicks.",
+   "items": [
+    "Campaign strategy",
+    "Audience targeting",
+    "Ad creative",
+    "Tracking and reports"
+   ]
+  },
+  {
+   "title": "Web Development",
+   "text": "Fast, mobile-friendly websites and online stores that turn visitors into customers.",
+   "items": [
+    "Business websites",
+    "E-commerce stores",
+    "Landing pages",
+    "Speed and SEO basics"
+   ]
+  },
+  {
+   "title": "Graphic Design",
+   "text": "Logos, social media creatives and brand kits that keep your business looking consistent.",
+   "items": [
+    "Logo and branding",
+    "Social media posts",
+    "Ad creatives",
+    "Print and packaging"
+   ]
+  }
+ ],
+ "work": [
+  {
+   "id": "w1",
+   "cat": "Meta Ads",
+   "title": "Meta Ads promo",
+   "src": "/work-1.jpg"
+  },
+  {
+   "id": "w2",
+   "cat": "Web Development",
+   "title": "Web development promo",
+   "src": "/work-2.jpg"
+  },
+  {
+   "id": "w3",
+   "cat": "Graphic Design",
+   "title": "Brand design promo",
+   "src": "/work-3.jpg"
+  }
+ ],
+ "faq": [
+  {
+   "q": "What services do you offer?",
+   "a": "We run Meta (Facebook and Instagram) ads, build websites and online stores, and design logos, social media posts and brand kits."
+  },
+  {
+   "q": "How much does it cost?",
+   "a": "It depends on your project and goals. Send us a message and we’ll reply with a clear plan and quote before we start anything."
+  },
+  {
+   "q": "How long does a project take?",
+   "a": "Timelines depend on the size of the project. We agree on a schedule with you in the planning step, so you know what to expect."
+  },
+  {
+   "q": "Do I need to have a logo or content ready?",
+   "a": "No. If you don’t have a logo, text or images yet, we can help you create them as part of the project."
+  },
+  {
+   "q": "How do we get started?",
+   "a": "Fill in the contact form or email us at metaglidemarketing@gmail.com. Tell us what you need and we’ll take it from there."
+  }
+ ],
+ "contact": {
+  "title": "Ready to grow your business?",
+  "text": "Tell us what you need and we’ll reply with a plan and a quote. No pressure, no commitment.",
+  "email": "metaglidemarketing@gmail.com",
+  "phone": "0329 8386594"
+ },
+ "whatsapp": ""
+}
