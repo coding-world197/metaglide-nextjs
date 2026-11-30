@@ -135,9 +135,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .fq summary::after{content:"+";font-size:30px;line-height:1;color:var(--blue);transition:transform .3s}
 .fq details[open] summary::after{transform:rotate(45deg)}
 .fq p{margin:0 0 22px;color:var(--muted)}
-.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center;animation:pl 2.4s infinite}
-.wa svg{width:32px;height:32px;fill:#fff}
-@keyframes pl{0%{box-shadow:0 0 0 0 rgba(18,181,236,.55)}70%,100%{box-shadow:0 0 0 18px rgba(18,181,236,0)}}
+.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,211,102,.28);animation:waPulse 2.4s infinite;transition:transform .2s,background .2s}
+.wa:hover{transform:translateY(-3px) scale(1.04);background:#1ebe5d}
+.wa svg{width:34px;height:34px;fill:#fff}
+.wa::after{content:"Chat with us";position:absolute;right:72px;white-space:nowrap;background:#153047;color:#fff;padding:8px 12px;border-radius:9px;font:600 13px Inter,sans-serif;opacity:0;transform:translateX(5px);pointer-events:none;transition:opacity .2s,transform .2s}
+.wa:hover::after,.wa:focus-visible::after{opacity:1;transform:none}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45),0 8px 24px rgba(37,211,102,.28)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0),0 8px 24px rgba(37,211,102,.28)}}
 @media (max-width:900px){.wk{grid-template-columns:1fr 1fr}}@media (max-width:520px){.wk{grid-template-columns:1fr}}
 .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
