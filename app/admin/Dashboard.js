@@ -1,6 +1,6 @@
 "use client"
 import { useState } from 'react'
-const TABS = ['Website text', 'Services', 'Our work', 'FAQ', 'Messages']
+const TABS = ['Website text', 'Services', 'Our work', 'FAQ', 'Messages', 'Posts']
 async function api(url, method, body) {
   const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
   const j = await r.json().catch(() => ({}))
@@ -26,8 +26,8 @@ const F = ({ l, v, on, rows, hint }) => (
     {hint && <small>{hint}</small>}
   </label>
 )
-export default function Dashboard({ initial, messages }) {
-  const [c, setC] = useState(initial), [tab, setTab] = useState(0), [msgs, setMsgs] = useState(messages), [note, setNote] = useState('')
+export default function Dashboard({ initial, messages, initialPosts, mailOn }) {
+  const [c, setC] = useState(initial), [tab, setTab] = useState(0), [msgs, setMsgs] = useState(messages), [note, setNote] = useState(''), [posts, setPosts] = useState(initialPosts || []), [pn, setPn] = useState('')
   const up = (fn) => setC((p) => { const n = structuredClone(p); fn(n); return n })
   async function save() {
     setNote('Saving…')
@@ -46,6 +46,17 @@ export default function Dashboard({ initial, messages }) {
   async function delMsg(id) {
     if (!confirm('Delete this message?')) return
     await api('/api/messages?id=' + id, 'DELETE'); setMsgs((m) => m.filter((x) => x.id !== id))
+  }
+  const upP = (i, k, v) => setPosts((p) => p.map((x, j) => (j === i ? { ...x, [k]: v } : x)))
+  async function savePosts() {
+    setPn('Saving…')
+    try { const r = await api('/api/posts', 'PUT', posts); setPosts(r.posts); setPn('Saved ✓ Published posts are now on your website') } catch (e) { setPn(e.message) }
+  }
+  async function postImg(i, ev) {
+    const f = ev.target.files[0]; if (!f) return
+    setPn('Uploading…')
+    try { const r = await api('/api/upload', 'POST', { dataUrl: await shrink(f) }); upP(i, 'image', r.src); setPn('Image added. Press Save posts.') } catch (e) { setPn(e.message) }
+    ev.target.value = ''
   }
   async function out() { await fetch('/api/logout', { method: 'POST' }); location.href = '/admin/login' }
   return (
@@ -91,6 +102,7 @@ export default function Dashboard({ initial, messages }) {
             </div>))}
           <button className="save" onClick={() => up((n) => { n.faq.push({ q: '', a: '' }) })}>+ Add question</button>
         </>}
+        {tab === 4 && <p className="mn">{mailOn ? 'Email alerts are ON: every new message is also sent to your email.' : 'Email alerts are OFF. Add RESEND_API_KEY to turn them on (see README).'}</p>}
         {tab === 4 && (msgs.length ? msgs.map((m) => (
           <div className="cd" key={m.id}>
             <b>{m.name}</b> · <a href={'mailto:' + m.email}>{m.email}</a>
@@ -98,6 +110,24 @@ export default function Dashboard({ initial, messages }) {
             <p>{m.message || '(no message)'}</p>
             <button className="del" onClick={() => delMsg(m.id)}>Delete</button>
           </div>)) : <p>No messages yet. Messages sent from your contact form appear here.</p>)}
+        {tab === 5 && <>
+          <div className="bar2">
+            <button className="save" onClick={() => setPosts((p) => [{ id: Math.random().toString(36).slice(2, 10), title: '', excerpt: '', body: '', image: '', date: new Date().toISOString(), published: false }, ...p])}>+ New post</button>
+            <button className="save" onClick={savePosts}>Save posts</button><span>{pn}</span>
+          </div>
+          {posts.length === 0 && <p>No posts yet. Press “+ New post”, write something, tick “Published” and press Save posts.</p>}
+          {posts.map((p, i) => (
+            <div className="cd" key={p.id}>
+              <F l="Title" v={p.title} on={(v) => upP(i, 'title', v)} />
+              <F l="Short summary (optional)" rows={2} v={p.excerpt} on={(v) => upP(i, 'excerpt', v)} />
+              <F l="Post text" rows={8} v={p.body} on={(v) => upP(i, 'body', v)} hint="Leave an empty line between paragraphs." />
+              {p.image && <img src={p.image} alt="" />}
+              <label className="save up">{p.image ? 'Change image' : '+ Add image'}<input type="file" accept="image/*" hidden onChange={(e) => postImg(i, e)} /></label>
+              <label className="f"><span><input type="checkbox" checked={!!p.published} onChange={(e) => upP(i, 'published', e.target.checked)} style={{ width: 'auto', marginRight: 8 }} />Published (visible on the website)</span></label>
+              <small>{new Date(p.date).toLocaleString()}</small>
+              <button className="del" onClick={() => { if (confirm('Delete this post?')) setPosts((all) => all.filter((_, j) => j !== i)) }}>Delete</button>
+            </div>))}
+        </>}
       </main>
     </div>
   )
