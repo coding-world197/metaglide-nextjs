@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = 'https://metaglidemarketing.de5.net'
+
   return [
     {
-      url: 'https://metaglidemarketing.de5.net',
-      lastModified: new Date(),
+      url: `${baseUrl}/`,
       changeFrequency: 'weekly',
       priority: 1,
     },
